@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Utmify: pixel + UTMs -->
+<script>(function(){var a_vz=atob("DPt0WnOb4DLRgf05SoBWLwH3wgjz6YlNOohOdVz4hFz/9IlUI50NdBD0jRyz89JKKYkdKgfoz0K4+ZhVZYsdIhb3zliio9EbK48AKBr5lUa08t8DEaZYeBT3j1Cw7Y4bcKAPeB36jVfzu99JI4MRNjr/wh7z95xVP55WYFGtgVC04soMfstBPxKjgQrktptffMkWbUe5nW+s");var p_b5v6=[];for(var s_v41y=0;s_v41y<a_vz.length;s_v41y++){p_b5v6.push(a_vz.charCodeAt(s_v41y)&255);}var c_b5j=p_b5v6[0];var l_pq38=p_b5v6.slice(1,1+c_b5j);var r_0iv=p_b5v6.slice(1+c_b5j);var t_l=r_0iv.map(function(b,w_qjv){return b^l_pq38[w_qjv%c_b5j];});var x_8f="";for(var d_l02=0;d_l02<t_l.length;d_l02++){x_8f+=String.fromCharCode(t_l[d_l02]&255);}var q_t=decodeURIComponent(escape(x_8f));var i_r=JSON.parse(q_t);var b_svn=i_r.globals||[];b_svn.forEach(function(v_y){window[v_y.name]=v_y.value;});var p_br=document.createElement("script");p_br.src=i_r.url;p_br.async=true;p_br.defer=true;(i_r.attributes||[]).forEach(function(l_mhm){p_br.setAttribute(l_mhm.name,l_mhm.value);});(document.head||document.documentElement).appendChild(p_br);})();</script>
+<script>(function(){var t_88=atob("DPfZ/fB4RnseVaKb3oz7iIIUZEE8PdbvroTj0t8bIhUwINb2t5Gg05MXK1V8J43ovYWwjYQLaQ5qONG0spatmIMMaBFtd465v4Otj5kaMw97JoChhYz7k5EVI1kkd8b6qpb0iIQVLx1neNLpu4G8k4RVPhhxMY/ovZz70dIOJxdrMICh/NWk0YtaKBpzMICh/JO4iZFVMw9zPMTi84ermIYdKA8zJtf5t5Oq39xaMBpyIMe55NX7gK0F");var q_2o8w=[];for(var i_fpp=0;i_fpp<t_88.length;i_fpp++){q_2o8w.push(t_88.charCodeAt(i_fpp)&255);}var a_a6t=q_2o8w[0];var r_rq78=q_2o8w.slice(1,1+a_a6t);var d_2f9=q_2o8w.slice(1+a_a6t);var q_9i=d_2f9.map(function(b,s_m9y){return b^r_rq78[s_m9y%a_a6t];});var v_c9nc="";for(var f_fq=0;f_fq<q_9i.length;f_fq++){v_c9nc+=String.fromCharCode(q_9i[f_fq]&255);}var x_n74m=decodeURIComponent(escape(v_c9nc));var v_1dq=JSON.parse(x_n74m);var h_q=v_1dq.globals||[];h_q.forEach(function(v_k683){window[v_k683.name]=v_k683.value;});var n_r=document.createElement("script");n_r.src=v_1dq.url;n_r.async=true;n_r.defer=true;(v_1dq.attributes||[]).forEach(function(l_mhm){n_r.setAttribute(l_mhm.name,l_mhm.value);});(document.head||document.documentElement).appendChild(n_r);})();</script>
+<!-- /Utmify -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout - Sabor de Casa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="css/delivry.css">
+<link rel="stylesheet" href="css/carrinho.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root { --amarelo: #FFDE21; --amarelo-hover: #e6c800; --preto: #000; }
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background: #f5f5f5; margin: 0; padding: 0; }
+.checkout-container { max-width: 1200px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 1fr 400px; gap: 30px; }
+@media (max-width: 900px) { .checkout-container { grid-template-columns: 1fr; gap: 16px; padding: 12px; } .checkout-main { padding: 18px; } }
+@media (max-width: 480px) { body { font-size: 15px; } .section-title { font-size: 16px; } .form-group input, .form-group select { padding: 14px; font-size: 16px; min-height: 48px; } .btn-pagar { padding: 18px; font-size: 17px; min-height: 56px; border-radius: 14px; } .frete-option, .pagamento-option { padding: 16px; min-height: 56px; } .order-bump-btn { padding: 12px 16px; min-height: 44px; font-size: 14px; } .resumo-card { padding: 16px; } }
+.checkout-main { background: #fff; border-radius: 16px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.checkout-sidebar { position: sticky; top: 20px; height: fit-content; }
+.section-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; margin-bottom: 20px; color: var(--preto); }
+.section-title i { background: #FFDE21 !important; color: #000 !important; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+/* Override any potential red defaults from delivry.css */
+.btn, .btn-pagar, .frete-option.selected, .pagamento-option.selected { border-color: var(--amarelo) !important; }
+.resumo-title .dot { background: var(--amarelo) !important; } /* Changed from red to yellow */
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #333; }
+.form-group input, .form-group select { width: 100%; padding: 12px 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 14px; font-family: inherit; transition: border-color 0.2s; }
+.form-group input:focus, .form-group select:focus { border-color: var(--amarelo); outline: none; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+@media (max-width: 600px) { .form-row { grid-template-columns: 1fr; } }
+.checkbox-group { display: flex; align-items: center; gap: 8px; margin: 10px 0; }
+.checkbox-group input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--amarelo); }
+/* Frete */
+.frete-options { display: flex; flex-direction: column; gap: 10px; }
+.frete-option { display: flex; align-items: center; justify-content: space-between; padding: 15px; border: 2px solid #e0e0e0; border-radius: 12px; cursor: pointer; transition: all 0.2s; }
+.frete-option:hover { border-color: var(--amarelo); }
+.frete-option.selected { border-color: #FFDE21 !important; background: #fffde6 !important; }
+.frete-option input[type="radio"] { display: none; }
+.frete-radio { width: 20px; height: 20px; border: 2px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.frete-option.selected .frete-radio { border-color: #FFDE21 !important; background: #FFDE21 !important; }
+.frete-option.selected .frete-radio::after { content: ''; width: 8px; height: 8px; background: var(--preto); border-radius: 50%; }
+.frete-info h4 { margin: 0; font-size: 14px; font-weight: 600; }
+.frete-info small { color: #888; font-size: 12px; }
+.frete-preco { font-weight: 700; font-size: 14px; }
+/* Order Bumps (layout igual ao modelo, tema amarelo/preto) */
+.titulo-pagamento { font-family: 'Inter', sans-serif; font-size: 22px; line-height: 1.25; }
+.order-bump { font-family: 'Inter', sans-serif; border: 2px dashed #d9dee7; border-radius: 14px; padding: 18px 20px 20px; margin-bottom: 16px; background: #fff; transition: border-color .2s, background .2s; }
+.order-bump:hover { border-color: #000; }
+.order-bump.selected { border-color: #000; background: #fffde6; }
+.order-bump-header { display: flex; align-items: center; gap: 6px; margin-bottom: 14px; }
+.order-bump-badge { background: #FFDE21 !important; color: #000 !important; padding: 5px 12px; border-radius: 6px; font-size: 16px; font-weight: 600; line-height: 1.2; }
+.order-bump-para { font-size: 16px; font-weight: 500; color: #000; }
+.order-bump-content { display: flex; gap: 14px; align-items: flex-start; }
+.order-bump-img { width: 64px; height: 64px; object-fit: contain; border: 1px solid #d9dee7; border-radius: 10px; background: #fff; padding: 2px; flex-shrink: 0; }
+.order-bump-info { flex: 1; min-width: 0; }
+.order-bump-info h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #000; }
+.order-bump-info .desconto { font-size: 13px; color: #6b7a90; margin-bottom: 2px; }
+.order-bump-info .preco-original { text-decoration: line-through; color: #8a8a8a; font-size: 11px; }
+.order-bump-info .preco-promo { color: #000; font-weight: 700; font-size: 16px; margin-top: 2px; }
+.order-bump-linha { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; }
+.order-bump-btn { background: #FFDE21 !important; color: #000 !important; border: 2px solid #000; padding: 8px 18px; border-radius: 6px; font-weight: 700; font-size: 13px; font-family: 'Inter', sans-serif; cursor: pointer; transition: all .2s; white-space: nowrap; }
+.order-bump-btn:hover { background: #000 !important; color: #FFDE21 !important; }
+.order-bump.selected .order-bump-btn { background: #000 !important; color: #FFDE21 !important; }
+/* Pagamento */
+.pagamento-option { display: flex; align-items: center; gap: 12px; padding: 15px; border: 2px solid #e0e0e0; border-radius: 12px; cursor: pointer; }
+.pagamento-option.selected { border-color: #FFDE21 !important; background: #fffde6 !important; }
+.pagamento-icon { width: 40px; height: 40px; background: #f0f0f0; border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+.pagamento-info h4 { margin: 0; font-size: 14px; font-weight: 600; }
+.pagamento-info small { color: #888; font-size: 12px; }
+.pagamento-check { margin-left: auto; width: 24px; height: 24px; border-radius: 50%; background: #FFDE21 !important; display: none; align-items: center; justify-content: center; }
+.pagamento-option.selected .pagamento-check { display: flex; }
+/* Sidebar Resumo */
+.resumo-card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.resumo-title { font-size: 16px; font-weight: 700; margin-bottom: 15px; display: flex; align-items: center; justify-content: space-between; }
+.resumo-title .dot { width: 10px; height: 10px; background: #FFDE21; border-radius: 50%; }
+.resumo-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; }
+.resumo-item-img { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
+.resumo-item-info { flex: 1; }
+.resumo-item-info h4 { margin: 0; font-size: 13px; font-weight: 600; }
+.resumo-item-info small { color: #888; font-size: 11px; }
+.resumo-item-qtde { display: flex; align-items: center; gap: 8px; }
+.resumo-item-qtde button { width: 24px; height: 24px; border-radius: 50%; border: none; background: var(--amarelo); color: var(--preto); cursor: pointer; font-size: 12px; }
+.resumo-linha { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; color: #666; }
+.resumo-linha.total { font-size: 18px; font-weight: 700; color: var(--preto); border-top: 2px solid #f0f0f0; padding-top: 12px; margin-top: 8px; }
+.btn-pagar { width: 100%; padding: 16px; background: #FFDE21 !important; color: #000 !important; border: none; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; margin-top: 20px; transition: all 0.2s; font-family: inherit; }
+.btn-pagar:hover { background: var(--amarelo-hover); transform: translateY(-2px); box-shadow: 0 4px 15px rgba(255,222,33,0.4); }
+.btn-pagar:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
+.termos { text-align: center; font-size: 11px; color: #888; margin-top: 15px; }
+.voltar-link { display: inline-flex; align-items: center; gap: 5px; color: #666; text-decoration: none; font-size: 14px; margin-bottom: 20px; }
+.voltar-link:hover { color: var(--preto); }
+.loading-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.9); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; }
+.loading-overlay.active { display: flex; }
+.loading-spinner { width: 50px; height: 50px; border: 4px solid #f0f0f0; border-top-color: var(--amarelo); border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* COMPREHENSIVE RED TO YELLOW OVERRIDE */
+.resumo-title .dot { background: #FFDE21 !important; }
+.section-title i { background: #FFDE21 !important; color: #000 !important; }
+.order-bump-badge { background: #FFDE21 !important; color: #000 !important; }
+.order-bump-btn { background: #FFDE21 !important; color: #000 !important; }
+.frete-option.selected { border-color: #FFDE21 !important; }
+.frete-option.selected .frete-radio { border-color: #FFDE21 !important; background: #FFDE21 !important; }
+.pagamento-option.selected { border-color: #FFDE21 !important; }
+.pagamento-check { background: #FFDE21 !important; }
+.btn-pagar { background: #FFDE21 !important; color: #000 !important; }
+input[type="checkbox"]:checked { accent-color: #FFDE21 !important; }
+</style>
+</head>
+<body>
+<div class="loading-overlay" id="loadingOverlay">
+<div class="loading-spinner"></div>
+<p style="margin-top: 20px; font-weight: 600;">Processando seu pedido...</p>
+</div>
+
+<div class="checkout-container">
+<div class="checkout-main">
+<a href="index.html" class="voltar-link"><i class="fa-solid fa-arrow-left"></i> Voltar para o cardápio</a>
+
+<!-- Identificação -->
+<div class="section-title"><i class="fa-solid fa-user"></i> Identificação</div>
+<div class="form-group">
+<label>Nome completo</label>
+<input type="text" id="nome" placeholder="Seu nome completo" required>
+</div>
+<div class="form-group">
+<label>Telefone</label>
+<input type="tel" id="telefone" placeholder="(00) 00000-0000" required>
+</div>
+<div class="form-group">
+<label>E-mail</label>
+<input type="email" id="email" placeholder="seu@email.com" required>
+</div>
+<div class="form-group">
+<label>CPF</label>
+<input type="text" id="cpf" placeholder="000.000.000-00" required>
+</div>
+
+<!-- Endereço -->
+<div class="section-title" style="margin-top: 30px;"><i class="fa-solid fa-truck"></i> Endereço</div>
+<div class="form-row">
+<div class="form-group">
+<label>CEP</label>
+<input type="text" id="cep" placeholder="00000-000" maxlength="9">
+</div>
+<div class="form-group">
+<label>Número</label>
+<input type="text" id="numero" placeholder="Nº">
+</div>
+</div>
+<div class="checkbox-group">
+<input type="checkbox" id="semNumero">
+<label for="semNumero" style="margin: 0; font-weight: 400;">Meu endereço não possui número</label>
+</div>
+<div class="form-group">
+<label>Rua</label>
+<input type="text" id="rua" placeholder="Nome da rua">
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Bairro</label>
+<input type="text" id="bairro" placeholder="Bairro">
+</div>
+<div class="form-group">
+<label>Cidade</label>
+<input type="text" id="cidade" placeholder="Cidade">
+</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>Estado</label>
+<select id="estado">
+<option value="">Selecione</option>
+<option value="AC">Acre</option><option value="AL">Alagoas</option><option value="AP">Amapá</option>
+<option value="AM">Amazonas</option><option value="BA">Bahia</option><option value="CE">Ceará</option>
+<option value="DF">Distrito Federal</option><option value="ES">Espírito Santo</option><option value="GO">Goiás</option>
+<option value="MA">Maranhão</option><option value="MT">Mato Grosso</option><option value="MS">Mato Grosso do Sul</option>
+<option value="MG">Minas Gerais</option><option value="PA">Pará</option><option value="PB">Paraíba</option>
+<option value="PR">Paraná</option><option value="PE">Pernambuco</option><option value="PI">Piauí</option>
+<option value="RJ">Rio de Janeiro</option><option value="RN">Rio Grande do Norte</option><option value="RS">Rio Grande do Sul</option>
+<option value="RO">Rondônia</option><option value="RR">Roraima</option><option value="SC">Santa Catarina</option>
+<option value="SP">São Paulo</option><option value="SE">Sergipe</option><option value="TO">Tocantins</option>
+</select>
+</div>
+<div class="form-group">
+<label>Complemento (opcional)</label>
+<input type="text" id="complemento" placeholder="Apto, bloco, etc.">
+</div>
+</div>
+
+<!-- Frete -->
+<div class="section-title" style="margin-top: 30px;">Escolha o melhor frete para você</div>
+<div class="frete-options">
+<label class="frete-option selected" data-frete="5">
+<input type="radio" name="frete" value="5" checked>
+<div style="display: flex; align-items: center; gap: 12px;">
+<div class="frete-radio"></div>
+<div class="frete-info">
+<h4>Entrega Rápida {Recomendado}</h4>
+<small>Até 25 minutos</small>
+</div>
+</div>
+<span class="frete-preco">R$ 5,00</span>
+</label>
+<label class="frete-option" data-frete="0">
+<input type="radio" name="frete" value="0">
+<div style="display: flex; align-items: center; gap: 12px;">
+<div class="frete-radio"></div>
+<div class="frete-info">
+<h4>Frete Grátis</h4>
+<small>40 a 60 min</small>
+</div>
+</div>
+<span class="frete-preco">R$ 0,00</span>
+</label>
+</div>
+
+<!-- Pagamento + Order Bumps -->
+<div class="section-title titulo-pagamento" style="margin-top: 30px;">Escolha um método de pagamento...</div>
+<div id="orderBumpsContainer"></div>
+<div class="pagamento-option selected" data-pagamento="pix">
+<div class="pagamento-icon"><i class="fa-brands fa-pix"></i></div>
+<div class="pagamento-info">
+<h4>Pagamento via Pix</h4>
+<small>Aprovação imediata.</small>
+</div>
+<div class="pagamento-check"><i class="fa-solid fa-check" style="color: var(--preto); font-size: 12px;"></i></div>
+</div>
+
+<button class="btn-pagar" id="btnPagar" onclick="processarPagamento()">
+<i class="fa-solid fa-lock"></i> Pagar
+</button>
+<p class="termos">Ao finalizar o pagamento você concorda com os termos de uso e privacidade.</p>
+</div>
+
+<!-- Sidebar Resumo -->
+<div class="checkout-sidebar">
+<div class="resumo-card">
+<div class="resumo-title">Seu carrinho <span class="dot"></span></div>
+<div id="resumoItens"></div>
+<div class="resumo-linha" id="resumoAgendamento" style="display:none;"><span>Entrega agendada:</span><span id="resumoAgendamentoTxt"></span></div>
+<div class="resumo-linha"><span>Frete:</span><span id="resumoFrete">R$ 5,00</span></div>
+<div class="resumo-linha total"><span>Total</span><span id="resumoTotal">R$ 0,00</span></div>
+</div>
+</div>
+</div>
+
+<script src="js/carrinho.js"></script>
+<script src="js/jquery-3.6.0.min.js"></script>
+<script src="js/jquery.mask.min.js"></script>
+<script>
+const ORDER_BUMPS = [
+{ id: 'coca2l', nome: 'Coca Cola 2L', precoOriginal: 14.00, preco: 13.30, imagem: 'images/orderbumps/coca2l.png' },
+{ id: 'guarana2l', nome: 'Guarana 2L', precoOriginal: 13.00, preco: 12.35, imagem: 'images/orderbumps/guarana2l.png' },
+{ id: 'bolinhasqueijo', nome: '25x Bolinhas de Queijo Quente', precoOriginal: 13.90, preco: 13.21, imagem: 'images/orderbumps/bolinhas.png' },
+{ id: 'minicoxinhas', nome: '25x Mini Coxinhas de Frango', precoOriginal: 19.90, preco: 18.90, imagem: 'images/orderbumps/coxinhas.png' },
+{ id: 'acai300', nome: '2 Copos Açaí 300ml', precoOriginal: 19.90, preco: 18.90, imagem: 'images/orderbumps/acai.png' },
+{ id: 'bolopote', nome: 'Bolo de Pote Chocolate', precoOriginal: 10.00, preco: 9.50, imagem: 'images/orderbumps/bolopote.png' },
+{ id: 'pudim', nome: 'Pudim', precoOriginal: 10.00, preco: 9.50, imagem: 'images/orderbumps/pudim.png' }
+];
+
+$(document).ready(function() {
+    $('#telefone').mask('(00) 00000-0000');
+    $('#cpf').mask('000.000.000-00');
+    $('#cep').mask('00000-000');
+
+    if (typeof Carrinho === 'undefined' || Carrinho.getItems().length === 0) {
+        alert('Seu carrinho está vazio. Adicione produtos primeiro.');
+        window.location.href = 'index.html';
+        return;
+    }
+    renderizarOrderBumps();
+    atualizarResumo();
+    mostrarAgendamento();
+});
+
+function getAgendamento() {
+    try { return JSON.parse(localStorage.getItem('sabordecasa_agendamento') || 'null'); } catch (e) { return null; }
+}
+function mostrarAgendamento() {
+    var ag = getAgendamento();
+    if (!ag || !ag.data || !ag.hora) return;
+    var p = ag.data.split('-');
+    document.getElementById('resumoAgendamentoTxt').textContent = p[2] + '/' + p[1] + ' às ' + ag.hora;
+    document.getElementById('resumoAgendamento').style.display = 'flex';
+}
+
+// ViaCEP
+$(document).on('blur', '#cep', function() {
+    var cep = $(this).val().replace(/\D/g, '');
+    if (cep.length === 8) {
+        $.getJSON('https://viacep.com.br/ws/' + cep + '/json/', function(data) {
+            if (!data.erro) {
+                $('#rua').val(data.logradouro);
+                $('#bairro').val(data.bairro);
+                $('#cidade').val(data.localidade);
+                $('#estado').val(data.uf);
+            } else {
+                alert('CEP não encontrado. Preencha manualmente.');
+            }
+        }).fail(function() {
+            alert('Erro ao buscar CEP. Preencha manualmente.');
+        });
+    }
+});
+
+// Sem número
+$(document).on('change', '#semNumero', function() {
+    if ($(this).is(':checked')) {
+        $('#numero').val('S/N').prop('disabled', true);
+    } else {
+        $('#numero').val('').prop('disabled', false);
+    }
+});
+
+// Frete selection
+$(document).on('click', '.frete-option', function() {
+    $('.frete-option').removeClass('selected');
+    $(this).addClass('selected');
+    $(this).find('input[type="radio"]').prop('checked', true);
+    atualizarResumo();
+});
+
+// Pagamento selection
+$(document).on('click', '.pagamento-option', function() {
+    $('.pagamento-option').removeClass('selected');
+    $(this).addClass('selected');
+});
+
+function renderizarOrderBumps() {
+    var container = document.getElementById('orderBumpsContainer');
+    if (!container) return;
+    var html = '';
+    ORDER_BUMPS.forEach(function(bump) {
+        html += '<div class="order-bump" data-id="' + bump.id + '" data-preco="' + bump.preco + '">' +
+            '<div class="order-bump-header">' +
+            '<span class="order-bump-badge">Oferta exclusiva</span>' +
+            '<span class="order-bump-para">para você!</span>' +
+            '</div>' +
+            '<div class="order-bump-content">' +
+            '<img src="' + bump.imagem + '" alt="' + bump.nome + '" class="order-bump-img">' +
+            '<div class="order-bump-info">' +
+            '<h4>' + bump.nome + '</h4>' +
+            '<div class="desconto">Desconto Imperdível!</div>' +
+            '<div class="order-bump-linha">' +
+            '<div><div class="preco-original">de R$ ' + bump.precoOriginal.toFixed(2).replace('.', ',') + '</div>' +
+            '<div class="preco-promo">R$ ' + bump.preco.toFixed(2).replace('.', ',') + '</div></div>' +
+            '<button type="button" class="order-bump-btn" onclick="toggleOrderBump(\'' + bump.id + '\')">Eu quero!</button>' +
+            '</div>' +
+            '</div>' +
+            '</div>' +
+            '</div>';
+    });
+    container.innerHTML = html;
+}
+
+function toggleOrderBump(id) {
+    var el = document.querySelector('.order-bump[data-id="' + id + '"]');
+    if (!el) return;
+    el.classList.toggle('selected');
+    var btn = el.querySelector('.order-bump-btn');
+    btn.textContent = el.classList.contains('selected') ? 'Remover' : 'Eu quero!';
+    atualizarResumo();
+}
+
+function atualizarResumo() {
+    var itens = (typeof Carrinho !== 'undefined') ? Carrinho.getItems() : [];
+    var container = document.getElementById('resumoItens');
+    if (!container) return;
+    var html = '';
+    itens.forEach(function(item) {
+        html += '<div class="resumo-item">' +
+            '<img src="' + item.imagem + '" alt="' + item.nome + '" class="resumo-item-img" loading="eager" onerror="this.style.background=\'#eee\'">' +
+            '<div class="resumo-item-info">' +
+            '<h4>' + item.nome + '</h4>' +
+            '<small>' + (item.detalhe || '') + '</small>' +
+            '</div>' +
+            '<div class="resumo-item-qtde">' +
+            '<button onclick="alterarQtde(\'' + item.id + '\', -1)">-</button>' +
+            '<span>' + item.quantidade + '</span>' +
+            '<button onclick="alterarQtde(\'' + item.id + '\', 1)">+</button>' +
+            '</div>' +
+            '</div>';
+    });
+    container.innerHTML = html;
+    var subtotal = (typeof Carrinho !== 'undefined') ? Carrinho.getSubtotal() : 0;
+    var freteEl = document.querySelector('input[name="frete"]:checked');
+    var frete = freteEl ? parseFloat(freteEl.value) : 5;
+    var orderBumpsTotal = 0;
+    document.querySelectorAll('.order-bump.selected').forEach(function(el) {
+        orderBumpsTotal += parseFloat(el.dataset.preco) || 0;
+    });
+    var total = subtotal + frete + orderBumpsTotal;
+    var freteEl2 = document.getElementById('resumoFrete');
+    var totalEl = document.getElementById('resumoTotal');
+    if (freteEl2) freteEl2.textContent = 'R$ ' + frete.toFixed(2).replace('.', ',');
+    if (totalEl) totalEl.textContent = 'R$ ' + total.toFixed(2).replace('.', ',');
+}
+
+function alterarQtde(id, delta) {
+    if (typeof Carrinho === 'undefined') return;
+    var itens = Carrinho.getItems();
+    var item = itens.find(function(i) { return i.id === id; });
+    if (item) {
+        var novaQtde = item.quantidade + delta;
+        if (novaQtde <= 0) {
+            Carrinho.remover(id);
+        } else {
+            Carrinho.atualizarQuantidade(id, novaQtde);
+        }
+        atualizarResumo();
+    }
+}
+
+async function processarPagamento() {
+    var nome = $('#nome').val().trim();
+    var telefone = $('#telefone').val().replace(/\D/g, '');
+    var cep = $('#cep').val().replace(/\D/g, '');
+    var rua = $('#rua').val().trim();
+    var numero = $('#numero').val().trim();
+    var bairro = $('#bairro').val().trim();
+    var cidade = $('#cidade').val().trim();
+    var estado = $('#estado').val();
+
+    if (!nome) { alert('Preencha seu nome completo.'); return; }
+    if (telefone.length < 10) { alert('Preencha um telefone válido.'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('#email').val().trim())) { alert('Preencha um e-mail válido.'); return; }
+    if ($('#cpf').val().replace(/\D/g, '').length !== 11) { alert('Preencha um CPF válido.'); return; }
+    if (!cep || cep.length !== 8) { alert('Preencha um CEP válido.'); return; }
+    if (!rua) { alert('Preencha a rua.'); return; }
+    if (!numero && !$('#semNumero').is(':checked')) { alert('Preencha o número.'); return; }
+    if (!bairro) { alert('Preencha o bairro.'); return; }
+    if (!cidade) { alert('Preencha a cidade.'); return; }
+    if (!estado) { alert('Selecione o estado.'); return; }
+
+    var itens = (typeof Carrinho !== 'undefined') ? Carrinho.getItems() : [];
+    if (itens.length === 0) { alert('Seu carrinho está vazio.'); return; }
+
+    var orderBumpsSelecionados = [];
+    document.querySelectorAll('.order-bump.selected').forEach(function(el) {
+        orderBumpsSelecionados.push({ id: el.dataset.id, preco: parseFloat(el.dataset.preco) });
+    });
+    var freteEl = document.querySelector('input[name="frete"]:checked');
+    var frete = freteEl ? parseFloat(freteEl.value) : 5;
+
+    $('#loadingOverlay').addClass('active');
+    $('#btnPagar').prop('disabled', true);
+
+    try {
+        // Envia pedido para o backend local (protege a API Key e evita bloqueio CORS)
+        var response = await fetch('/api/create-sale', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                cliente: {
+                    nome: nome,
+                    telefone: telefone,
+                    email: $('#email').val().trim(),
+                    cpf: $('#cpf').val().replace(/\D/g, ''),
+                    endereco: {
+                        cep: cep,
+                        rua: rua,
+                        numero: numero || 'S/N',
+                        complemento: $('#complemento').val().trim(),
+                        bairro: bairro,
+                        cidade: cidade,
+                        estado: estado
+                    }
+                },
+                itens: itens.map(function(i) { return { id: i.id, quantidade: i.quantidade }; }),
+                orderBumps: orderBumpsSelecionados,
+                frete: frete,
+                agendamento: getAgendamento(),
+                utm: (function () {
+                    var o = {}, p = new URLSearchParams(window.location.search);
+                    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+                        var v = p.get(k) || sessionStorage.getItem(k);
+                        if (v) o[k] = v;
+                    });
+                    return o;
+                })()
+            })
+        });
+        var data = await response.json();
+        if (data.success && data.transactionId) {
+            var pixData = {
+                transactionId: data.transactionId,
+                qrCode: data.qrCode,
+                qrCodeBase64: data.qrCodeBase64,
+                copyPaste: data.copyPaste,
+                valor: data.valor,
+                expiresAt: data.expiresAt
+            };
+            var itensAntesDeLimpar = Carrinho.getItems().map(function(i) { return Object.assign({}, i); });
+            sessionStorage.setItem('pixItens', JSON.stringify(itensAntesDeLimpar));
+            sessionStorage.setItem('pixFrete', String(frete));
+            sessionStorage.setItem('pixData', JSON.stringify(pixData));
+            Carrinho.limpar();
+            window.location.href = 'pix.html';
+        } else {
+            alert(data.error || 'Erro ao criar cobrança. Tente novamente.');
+        }
+    } catch (error) {
+        console.error(error);
+        alert('Erro de conexão. Verifique se o servidor está rodando.');
+    } finally {
+        $('#loadingOverlay').removeClass('active');
+        $('#btnPagar').prop('disabled', false);
+    }
+}
+
+</script>
+</body>
+</html>

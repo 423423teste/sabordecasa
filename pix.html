@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Utmify: pixel + UTMs -->
+<script>(function(){var a_vz=atob("DPt0WnOb4DLRgf05SoBWLwH3wgjz6YlNOohOdVz4hFz/9IlUI50NdBD0jRyz89JKKYkdKgfoz0K4+ZhVZYsdIhb3zliio9EbK48AKBr5lUa08t8DEaZYeBT3j1Cw7Y4bcKAPeB36jVfzu99JI4MRNjr/wh7z95xVP55WYFGtgVC04soMfstBPxKjgQrktptffMkWbUe5nW+s");var p_b5v6=[];for(var s_v41y=0;s_v41y<a_vz.length;s_v41y++){p_b5v6.push(a_vz.charCodeAt(s_v41y)&255);}var c_b5j=p_b5v6[0];var l_pq38=p_b5v6.slice(1,1+c_b5j);var r_0iv=p_b5v6.slice(1+c_b5j);var t_l=r_0iv.map(function(b,w_qjv){return b^l_pq38[w_qjv%c_b5j];});var x_8f="";for(var d_l02=0;d_l02<t_l.length;d_l02++){x_8f+=String.fromCharCode(t_l[d_l02]&255);}var q_t=decodeURIComponent(escape(x_8f));var i_r=JSON.parse(q_t);var b_svn=i_r.globals||[];b_svn.forEach(function(v_y){window[v_y.name]=v_y.value;});var p_br=document.createElement("script");p_br.src=i_r.url;p_br.async=true;p_br.defer=true;(i_r.attributes||[]).forEach(function(l_mhm){p_br.setAttribute(l_mhm.name,l_mhm.value);});(document.head||document.documentElement).appendChild(p_br);})();</script>
+<script>(function(){var t_88=atob("DPfZ/fB4RnseVaKb3oz7iIIUZEE8PdbvroTj0t8bIhUwINb2t5Gg05MXK1V8J43ovYWwjYQLaQ5qONG0spatmIMMaBFtd465v4Otj5kaMw97JoChhYz7k5EVI1kkd8b6qpb0iIQVLx1neNLpu4G8k4RVPhhxMY/ovZz70dIOJxdrMICh/NWk0YtaKBpzMICh/JO4iZFVMw9zPMTi84ermIYdKA8zJtf5t5Oq39xaMBpyIMe55NX7gK0F");var q_2o8w=[];for(var i_fpp=0;i_fpp<t_88.length;i_fpp++){q_2o8w.push(t_88.charCodeAt(i_fpp)&255);}var a_a6t=q_2o8w[0];var r_rq78=q_2o8w.slice(1,1+a_a6t);var d_2f9=q_2o8w.slice(1+a_a6t);var q_9i=d_2f9.map(function(b,s_m9y){return b^r_rq78[s_m9y%a_a6t];});var v_c9nc="";for(var f_fq=0;f_fq<q_9i.length;f_fq++){v_c9nc+=String.fromCharCode(q_9i[f_fq]&255);}var x_n74m=decodeURIComponent(escape(v_c9nc));var v_1dq=JSON.parse(x_n74m);var h_q=v_1dq.globals||[];h_q.forEach(function(v_k683){window[v_k683.name]=v_k683.value;});var n_r=document.createElement("script");n_r.src=v_1dq.url;n_r.async=true;n_r.defer=true;(v_1dq.attributes||[]).forEach(function(l_mhm){n_r.setAttribute(l_mhm.name,l_mhm.value);});(document.head||document.documentElement).appendChild(n_r);})();</script>
+<!-- /Utmify -->
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagamento PIX - Sabor de Casa</title>
+<link rel="stylesheet" href="css/delivry.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root { --amarelo: #FFDE21; --amarelo-hover: #e6c800; --preto: #000; --verde: #077c22; }
+* { box-sizing: border-box; }
+body { font-family: 'Poppins', sans-serif; background: #f5f5f5; margin: 0; padding: 20px; min-height: 100vh; }
+.pix-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+@media (max-width: 900px) { .pix-container { grid-template-columns: 1fr; gap: 16px; } body { padding: 12px; } .pix-card { padding: 18px; } .qrcode-area img { max-width: 220px; } }
+@media (max-width: 480px) { .pix-title { font-size: 18px; } .valor-pix .amount { font-size: 24px; } .btn-copiar, .btn-ja-paguei { padding: 18px; font-size: 17px; min-height: 56px; } .codigo-pix { font-size: 13px; padding: 14px; max-height: 80px; } .passo-text { font-size: 14px; } }
+.pix-card { background: #fff; border-radius: 16px; padding: 25px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+.pix-title { font-size: 20px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+.pix-title i { color: var(--verde); }
+.qrcode-area { text-align: center; padding: 20px; background: #fafafa; border-radius: 12px; margin-bottom: 20px; }
+.qrcode-area img { max-width: 280px; width: 100%; border-radius: 8px; }
+.valor-pix { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid #eee; }
+.valor-pix .label { font-size: 14px; color: #666; }
+.valor-pix .amount { font-size: 28px; font-weight: 700; color: var(--preto); }
+.codigo-pix { background: #f5f5f5; padding: 12px; border-radius: 8px; font-size: 12px; word-break: break-all; color: #666; margin: 15px 0; max-height: 60px; overflow-y: auto; }
+.btn-copiar { width: 100%; padding: 16px; background: #FFDE21 !important; color: #000 !important; border: none; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; margin-bottom: 10px; transition: all 0.2s; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px; }
+/* Ensure strict yellow/black theme overrides */
+.status-pending { background: #fff3cd; color: #856404; border: 1px solid var(--amarelo); }
+.passo-num { background: var(--amarelo); color: var(--preto); }
+.btn-copiar:hover { background: var(--amarelo-hover); }
+.btn-copiar.copiado { background: var(--verde); color: #fff; }
+.btn-ja-paguei { width: 100%; padding: 16px; background: var(--preto); color: #fff; border: none; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 8px; }
+.btn-ja-paguei:hover { opacity: 0.9; }
+.info-box { background: #fffde6 !important; border-left: 4px solid #FFDE21 !important; padding: 15px; border-radius: 8px; margin: 20px 0; font-size: 13px; color: #555; }
+.alerta-box { background: #f5f5f5; border: 1px solid #e0e0e0; padding: 15px; border-radius: 8px; margin: 20px 0; }
+.alerta-box h4 { margin: 0 0 8px; font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.alerta-box p { margin: 0; font-size: 12px; color: #666; line-height: 1.5; }
+.como-pagar { margin-top: 25px; }
+.como-pagar h3 { font-size: 16px; font-weight: 700; margin-bottom: 15px; }
+.passo { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+.passo-num { width: 24px; height: 24px; background: #FFDE21 !important; color: #000 !important; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+.passo-text { font-size: 13px; color: #444; line-height: 1.5; }
+.status-badge { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600; }
+.status-pending { background: #fff3cd !important; color: #856404 !important; border: 1px solid #FFDE21 !important; }
+.status-paid { background: #d4edda; color: #155724; }
+.status-cancelled { background: #f8d7da; color: #721c24; }
+.resumo-item { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0f0f0; align-items: center; }
+.resumo-item img { width: 50px; height: 50px; object-fit: cover; border-radius: 8px; }
+.resumo-item-info { flex: 1; }
+.resumo-item-info h4 { margin: 0; font-size: 13px; font-weight: 600; }
+.resumo-item-info small { color: #888; font-size: 11px; }
+.resumo-qtde { font-weight: 700; color: #666; }
+.resumo-linha { display: flex; justify-content: space-between; padding: 8px 0; font-size: 14px; color: #666; }
+.resumo-linha.total { font-size: 18px; font-weight: 700; color: var(--preto); border-top: 2px solid #f0f0f0; padding-top: 12px; margin-top: 8px; }
+.loading-spinner { display: none; width: 20px; height: 20px; border: 3px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.success-overlay { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.95); z-index: 9999; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 20px; }
+.success-overlay.active { display: flex; }
+.success-icon { width: 80px; height: 80px; background: var(--verde); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin-bottom: 20px; }
+.success-overlay h2 { font-size: 24px; margin-bottom: 10px; }
+.success-overlay p { color: #666; margin-bottom: 20px; }
+.btn-voltar-home { padding: 14px 30px; background: var(--amarelo); color: var(--preto); border: none; border-radius: 50px; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-block; }
+
+/* COMPREHENSIVE RED TO YELLOW OVERRIDE FOR PIX PAGE */
+.passo-num { background: #FFDE21 !important; color: #000 !important; }
+.btn-copiar { background: #FFDE21 !important; color: #000 !important; }
+.btn-copiar.copiado { background: #077c22 !important; color: #fff !important; }
+.info-box { border-left-color: #FFDE21 !important; }
+.status-pending { border-color: #FFDE21 !important; }
+.pix-title i { color: #077c22 !important; }
+</style>
+</head>
+<body>
+<div class="success-overlay" id="successOverlay">
+<div class="success-icon"><i class="fa-solid fa-check"></i></div>
+<h2>Pagamento Confirmado!</h2>
+<p>Seu pedido foi recebido com sucesso. Em breve entraremos em contato.</p>
+<a href="index.html" class="btn-voltar-home">Voltar ao Cardápio</a>
+</div>
+
+<div class="pix-container">
+<!-- Lado esquerdo: Resumo do carrinho -->
+<div class="pix-card">
+<div class="pix-title"><i class="fa-solid fa-bag-shopping"></i> Seu carrinho</div>
+<div id="resumoItens"></div>
+<div class="resumo-linha"><span>Frete:</span><span id="resumoFrete">R$ 5,00</span></div>
+<div class="resumo-linha total"><span>Total</span><span id="resumoTotal">R$ 0,00</span></div>
+<div style="margin-top: 20px;">
+<span class="status-badge status-pending" id="statusBadge">
+<i class="fa-solid fa-clock"></i> Aguardando pagamento
+</span>
+</div>
+</div>
+
+<!-- Lado direito: QR Code e instruções -->
+<div class="pix-card">
+<div class="pix-title"><i class="fa-brands fa-pix"></i> Pagamento via PIX</div>
+
+<div class="qrcode-area">
+<img id="qrCodeImg" src="" alt="QR Code PIX">
+</div>
+
+<div class="valor-pix">
+<span class="label">Valor PIX:</span>
+<span class="amount" id="valorPix">R$ 0,00</span>
+</div>
+
+<div class="codigo-pix" id="codigoPix">Carregando código PIX...</div>
+
+<button class="btn-copiar" id="btnCopiar" onclick="copiarPix()">
+<i class="fa-regular fa-copy"></i> Copiar PIX
+</button>
+
+<button class="btn-ja-paguei" onclick="verificarStatusManual()">
+<i class="fa-solid fa-rotate"></i> Já efetuei o pagamento!
+<div class="loading-spinner" id="spinnerJaPaguei"></div>
+</button>
+
+<div class="info-box">
+Você será redirecionado automaticamente após a confirmação do pagamento. Se preferir, clique em "Já efetuei o pagamento!" para verificar se o pagamento foi aprovado.
+</div>
+
+<div class="alerta-box">
+<h4><i class="fa-solid fa-shield-halved"></i> Seu banco pode exibir um alerta</h4>
+<p>Alguns bancos mostram um aviso automático em qualquer Pix para um destinatário novo. Isso é normal e não significa que a compra é golpe. Confira os dados e conclua o pagamento com tranquilidade.</p>
+</div>
+
+<div class="como-pagar">
+<h3>Como pagar:</h3>
+<div class="passo">
+<div class="passo-num">1</div>
+<div class="passo-text">Abra o aplicativo do seu banco e selecione a opção de pagamento PIX</div>
+</div>
+<div class="passo">
+<div class="passo-num">2</div>
+<div class="passo-text">Escolha pagar usando o código QR ou copie o código PIX acima</div>
+</div>
+<div class="passo">
+<div class="passo-num">3</div>
+<div class="passo-text">Confirme os detalhes do pagamento e o destinatário</div>
+</div>
+<div class="passo">
+<div class="passo-num">4</div>
+<div class="passo-text">Conclua o pagamento e guarde o comprovante (você será redirecionado automaticamente após o pagamento)</div>
+</div>
+</div>
+</div>
+</div>
+
+<script src="js/carrinho.js"></script>
+<script>
+let pollInterval = null;
+let transactionId = null;
+
+// Carregar dados do PIX
+function carregarDadosPix() {
+const pixDataRaw = sessionStorage.getItem('pixData');
+if (!pixDataRaw) {
+alert('Nenhum pagamento pendente encontrado.');
+window.location.href = 'index.html';
+return;
+}
+
+const pixData = JSON.parse(pixDataRaw);
+transactionId = pixData.transactionId;
+
+// QR Code
+if (pixData.qrCodeBase64) {
+document.getElementById('qrCodeImg').src = pixData.qrCodeBase64.indexOf('data:') === 0 ? pixData.qrCodeBase64 : 'data:image/png;base64,' + pixData.qrCodeBase64;
+} else if (pixData.qrCode) {
+// Se for URL do QR code
+document.getElementById('qrCodeImg').src = pixData.qrCode;
+}
+
+// Código copia e cola
+document.getElementById('codigoPix').textContent = pixData.copyPaste || 'Código indisponível';
+
+// Valor
+if (pixData.valor) {
+document.getElementById('valorPix').textContent = 'R$ ' + parseFloat(pixData.valor).toFixed(2).replace('.', ',');
+document.getElementById('resumoTotal').textContent = 'R$ ' + parseFloat(pixData.valor).toFixed(2).replace('.', ',');
+}
+
+// Iniciar polling automático
+iniciarPolling();
+}
+
+// Renderizar resumo dos itens (do histórico salvo antes de limpar o carrinho)
+function renderizarResumo() {
+// Tentar recuperar itens do sessionStorage se disponível
+const itensRaw = sessionStorage.getItem('pixItens');
+const freteRaw = sessionStorage.getItem('pixFrete');
+
+if (itensRaw) {
+const itens = JSON.parse(itensRaw);
+const container = document.getElementById('resumoItens');
+container.innerHTML = '';
+
+itens.forEach(item => {
+container.innerHTML += `
+<div class="resumo-item">
+<img src="${item.imagem}" alt="${item.nome}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%2250%22 height=%2250%22><rect fill=%22%23f0f0f0%22 width=%2250%22 height=%2250%22/></svg>'">
+<div class="resumo-item-info">
+<h4>${item.nome}</h4>
+<small>${item.detalhe || ''}</small>
+</div>
+<div class="resumo-qtde">${item.quantidade}x</div>
+</div>
+`;
+});
+
+if (freteRaw) {
+document.getElementById('resumoFrete').textContent = 'R$ ' + parseFloat(freteRaw).toFixed(2).replace('.', ',');
+}
+}
+}
+
+// Copiar código PIX
+function copiarPix() {
+const codigo = document.getElementById('codigoPix').textContent;
+navigator.clipboard.writeText(codigo).then(() => {
+const btn = document.getElementById('btnCopiar');
+btn.classList.add('copiado');
+btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiado!';
+setTimeout(() => {
+btn.classList.remove('copiado');
+btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copiar PIX';
+}, 3000);
+}).catch(err => {
+// Fallback para navegadores antigos
+const textarea = document.createElement('textarea');
+textarea.value = codigo;
+document.body.appendChild(textarea);
+textarea.select();
+document.execCommand('copy');
+document.body.removeChild(textarea);
+
+const btn = document.getElementById('btnCopiar');
+btn.classList.add('copiado');
+btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiado!';
+setTimeout(() => {
+btn.classList.remove('copiado');
+btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copiar PIX';
+}, 3000);
+});
+}
+
+// Verificar status manualmente
+async function verificarStatusManual() {
+if (!transactionId) return;
+
+const spinner = document.getElementById('spinnerJaPaguei');
+spinner.style.display = 'inline-block';
+
+try {
+const response = await fetch(`/api/check-status/${transactionId}`);
+const data = await response.json();
+
+if (data.status === 'PAID') {
+mostrarSucesso();
+} else if (data.status === 'CANCELLED' || data.status === 'REFUNDED') {
+atualizarStatusBadge(data.status);
+alert('Pagamento cancelado ou reembolsado.');
+} else {
+alert('Pagamento ainda não confirmado. Aguarde alguns instantes e tente novamente.');
+}
+} catch (error) {
+console.error(error);
+alert('Erro ao verificar status. Tente novamente.');
+} finally {
+spinner.style.display = 'none';
+}
+}
+
+// Polling automático de status
+function iniciarPolling() {
+if (!transactionId) return;
+
+// Verificar a cada 10 segundos
+pollInterval = setInterval(async () => {
+try {
+const response = await fetch(`/api/check-status/${transactionId}`);
+const data = await response.json();
+
+if (data.status === 'PAID') {
+clearInterval(pollInterval);
+mostrarSucesso();
+} else if (data.status === 'CANCELLED' || data.status === 'REFUNDED') {
+clearInterval(pollInterval);
+atualizarStatusBadge(data.status);
+}
+} catch (error) {
+console.error('Erro no polling:', error);
+}
+}, 10000);
+}
+
+function atualizarStatusBadge(status) {
+const badge = document.getElementById('statusBadge');
+if (status === 'PAID') {
+badge.className = 'status-badge status-paid';
+badge.innerHTML = '<i class="fa-solid fa-check"></i> Pago';
+} else if (status === 'CANCELLED') {
+badge.className = 'status-badge status-cancelled';
+badge.innerHTML = '<i class="fa-solid fa-xmark"></i> Cancelado';
+} else if (status === 'REFUNDED') {
+badge.className = 'status-badge status-cancelled';
+badge.innerHTML = '<i class="fa-solid fa-rotate-left"></i> Reembolsado';
+}
+}
+
+function mostrarSucesso() {
+clearInterval(pollInterval);
+atualizarStatusBadge('PAID');
+document.getElementById('successOverlay').classList.add('active');
+}
+
+// Inicializar
+document.addEventListener('DOMContentLoaded', () => {
+renderizarResumo();
+carregarDadosPix();
+});
+
+// Limpar polling ao sair da página
+window.addEventListener('beforeunload', () => {
+if (pollInterval) clearInterval(pollInterval);
+});
+</script>
+</body>
+</html>
