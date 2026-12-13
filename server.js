@@ -84,7 +84,9 @@ app.use((req, res, next) => {
     }
     next();
 });
-app.use(express.static(__dirname, { dotfiles: 'deny' })); // Servir arquivos estáticos
+app.use(express.static(path.join(__dirname, 'public'), {
+    dotfiles: 'deny'
+})); // Servir arquivos estáticos
 
 // Catálogo oficial de produtos (fonte da verdade para preços)
 // O backend NÃO confia nos preços enviados pelo frontend
@@ -314,9 +316,10 @@ app.get('/api/health', (req, res) => {
 });
 
 // Iniciar servidor
-app.listen(PORT, () => {
-    console.log(`🚀 Servidor Sabor de Casa rodando na porta ${PORT}`);
-    console.log(`📦 Central Pag API: ${CENTRALPAG_API_KEY ? 'Configurada' : 'NÃO CONFIGURADA (defina CENTRALPAG_API_KEY no .env)'}`);
-    console.log(`🔔 Webhook: ${CENTRALPAG_WEBHOOK_SECRET ? 'ativo em /api/webhook/centralpag' : 'desativado (sem CENTRALPAG_WEBHOOK_SECRET)'}`);
-    console.log(`🌐 Acesse: http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servidor rodando na porta ${PORT}`);
+    });
+}
+
+module.exports = app;
